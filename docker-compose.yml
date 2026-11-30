@@ -1,0 +1,14 @@
+services:
+  wallpaper-api:
+    build: .
+    container_name: wallpaper-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - wallpaper-data:/data
+    environment:
+      WALLPAPER_DB_PATH: /data/wallpaper.db
+    restart: unless-stopped
+
+volumes:
+  wallpaper-data:
